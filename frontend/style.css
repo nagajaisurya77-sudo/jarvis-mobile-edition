@@ -8,14 +8,13 @@
 body {
   background: #050204;
   color: #f0fff4;
-  height: 100vh;
+  height: 100dvh;
   display: flex;
   justify-content: center;
   overflow: hidden;
   position: relative;
 }
 
-/* Red & Green Rising Fire Particles */
 .fire-particle {
   position: absolute;
   width: 5px;
@@ -25,20 +24,12 @@ body {
   animation: fireRise 7s infinite linear;
   opacity: 0.4;
 }
-.red-p {
-  background: #ff1a1a;
-  box-shadow: 0 0 8px #ff0000;
-}
-.green-p {
-  background: #00ff66;
-  box-shadow: 0 0 8px #00ff66;
-}
-.fire-particle:nth-child(1) { left: 10%; animation-delay: 0s; }
-.fire-particle:nth-child(2) { left: 25%; animation-delay: 1.5s; }
-.fire-particle:nth-child(3) { left: 45%; animation-delay: 3s; }
-.fire-particle:nth-child(4) { left: 65%; animation-delay: 0.8s; }
-.fire-particle:nth-child(5) { left: 82%; animation-delay: 2.2s; }
-.fire-particle:nth-child(6) { left: 94%; animation-delay: 4s; }
+.red-p { background: #ff1a1a; box-shadow: 0 0 8px #ff0000; }
+.green-p { background: #00ff66; box-shadow: 0 0 8px #00ff66; }
+.fire-particle:nth-child(1) { left: 15%; animation-delay: 0s; }
+.fire-particle:nth-child(2) { left: 38%; animation-delay: 1.5s; }
+.fire-particle:nth-child(3) { left: 65%; animation-delay: 3s; }
+.fire-particle:nth-child(4) { left: 85%; animation-delay: 0.8s; }
 
 @keyframes fireRise {
   0% { transform: translateY(100vh) scale(1); opacity: 0; }
@@ -48,76 +39,66 @@ body {
 
 .app-container {
   width: 100%;
-  max-width: 520px;
-  height: 100vh;
+  max-width: 500px;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding: 14px;
+  padding: 10px;
   background: radial-gradient(circle at 30% 20%, rgba(180, 0, 0, 0.35) 0%, rgba(0, 160, 70, 0.22) 45%, #040605 85%);
   position: relative;
   z-index: 2;
 }
 
-/* Red-Green Cyber Glass Header */
+/* Header fitted cleanly for mobile screens */
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 14px;
-  background: rgba(15, 10, 12, 0.78);
+  padding: 8px 10px;
+  background: rgba(15, 10, 12, 0.82);
   backdrop-filter: blur(12px);
   border-top: 1px solid rgba(255, 26, 26, 0.55);
   border-bottom: 1px solid rgba(0, 255, 102, 0.55);
-  border-left: 1px solid rgba(255, 26, 26, 0.3);
-  border-right: 1px solid rgba(0, 255, 102, 0.3);
-  border-radius: 16px;
-  box-shadow: -4px 0 18px rgba(255, 0, 0, 0.2), 4px 0 18px rgba(0, 255, 102, 0.2);
+  border-radius: 14px;
+  gap: 4px;
 }
 
 h1 {
   background: linear-gradient(90deg, #ff1a1a, #ff6600, #00ff66);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  letter-spacing: 3.5px;
-  font-size: 1.25rem;
+  letter-spacing: 2px;
+  font-size: 1.05rem;
   font-weight: 800;
+  flex-shrink: 0;
 }
 
 .controls {
   display: flex;
-  gap: 6px;
+  gap: 4px;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .status-badge {
   background: rgba(0, 255, 102, 0.14);
   border: 1px solid #00ff66;
   color: #00ff66;
-  padding: 4px 9px;
-  border-radius: 20px;
-  font-size: 0.68rem;
+  padding: 3px 6px;
+  border-radius: 12px;
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.8px;
-  box-shadow: 0 0 10px rgba(0, 255, 102, 0.3);
 }
 
 .top-btn {
-  background: rgba(35, 10, 12, 0.85);
-  color: #ff8080;
+  background: rgba(35, 10, 12, 0.9);
+  color: #ff9999;
   border: 1px solid rgba(255, 26, 26, 0.5);
-  padding: 5px 10px;
-  border-radius: 10px;
-  font-size: 0.74rem;
+  padding: 4px 7px;
+  border-radius: 8px;
+  font-size: 0.68rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.top-btn:active {
-  transform: scale(0.95);
-  background: #00ff66;
-  color: #020503;
-  border-color: #00ff66;
 }
 
 /* Dual Red & Green Dragon Orb */
@@ -125,13 +106,13 @@ h1 {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 22px 0;
+  padding: 16px 0;
   position: relative;
 }
 
 .arc-reactor {
-  width: 130px;
-  height: 130px;
+  width: 118px;
+  height: 118px;
   border-radius: 50%;
   border-top: 3px solid #ff1a1a;
   border-left: 3px solid #ff1a1a;
@@ -140,14 +121,14 @@ h1 {
   display: flex;
   justify-content: center;
   align-items: center;
-  box-shadow: -8px 0 30px rgba(255, 26, 26, 0.45), 8px 0 30px rgba(0, 255, 102, 0.45);
+  box-shadow: -8px 0 28px rgba(255, 26, 26, 0.45), 8px 0 28px rgba(0, 255, 102, 0.45);
   position: relative;
 }
 
 .dragon-ring-red {
   position: absolute;
-  width: 114px;
-  height: 114px;
+  width: 102px;
+  height: 102px;
   border-radius: 50%;
   border: 2.5px dashed #ff1a1a;
   animation: orbSpin 4.5s linear infinite;
@@ -155,90 +136,65 @@ h1 {
 
 .dragon-ring-green {
   position: absolute;
-  width: 96px;
-  height: 96px;
+  width: 86px;
+  height: 86px;
   border-radius: 50%;
   border: 2.5px dashed #00ff66;
   animation: orbReverse 3.5s linear infinite;
 }
 
 .dragon-icon {
-  width: 62px;
-  height: 62px;
+  width: 58px;
+  height: 58px;
   z-index: 3;
   filter: drop-shadow(-3px 0 10px #ff1a1a) drop-shadow(3px 0 10px #00ff66);
   animation: dualPulse 2.4s ease-in-out infinite;
 }
 
 .arc-reactor.thinking {
-  box-shadow: -12px 0 45px #ff1a1a, 12px 0 45px #00ff66;
+  box-shadow: -12px 0 42px #ff1a1a, 12px 0 42px #00ff66;
 }
-
-.arc-reactor.thinking .dragon-ring-red {
-  animation: orbSpin 1s linear infinite;
-}
-
-.arc-reactor.thinking .dragon-ring-green {
-  animation: orbReverse 0.8s linear infinite;
-}
+.arc-reactor.thinking .dragon-ring-red { animation: orbSpin 1s linear infinite; }
+.arc-reactor.thinking .dragon-ring-green { animation: orbReverse 0.8s linear infinite; }
 
 .core-dual {
   position: absolute;
-  width: 78px;
-  height: 78px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 26, 26, 0.35) 0%, rgba(0, 255, 102, 0.25) 55%, transparent 75%);
   z-index: 2;
   pointer-events: none;
 }
 
-@keyframes orbSpin {
-  100% { transform: rotate(360deg); }
-}
-
-@keyframes orbReverse {
-  100% { transform: rotate(-360deg); }
-}
-
+@keyframes orbSpin { 100% { transform: rotate(360deg); } }
+@keyframes orbReverse { 100% { transform: rotate(-360deg); } }
 @keyframes dualPulse {
-  0%, 100% {
-    transform: scale(1);
-    filter: drop-shadow(-4px 0 12px #ff1a1a) drop-shadow(4px 0 12px #00ff66);
-  }
-  50% {
-    transform: scale(1.1);
-    filter: drop-shadow(-6px 0 20px #ff1a1a) drop-shadow(6px 0 20px #00ff66);
-  }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
 }
 
-/* Chat Window with Red & Green Accents */
 .chat-window {
   flex: 1;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px;
+  gap: 10px;
+  padding: 12px;
   background: rgba(10, 14, 12, 0.68);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(0, 255, 102, 0.18);
-  border-radius: 18px;
-  margin-bottom: 12px;
+  border-radius: 16px;
+  margin-bottom: 10px;
 }
 
 .message {
-  padding: 11px 15px;
-  border-radius: 16px;
-  max-width: 86%;
-  font-size: 0.93rem;
-  line-height: 1.5;
+  padding: 10px 14px;
+  border-radius: 14px;
+  max-width: 85%;
+  font-size: 0.9rem;
+  line-height: 1.45;
   word-wrap: break-word;
-  animation: fadeInUp 0.25s ease;
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 .message.user {
@@ -246,7 +202,6 @@ h1 {
   background: linear-gradient(135deg, #cc0000, #ff3300);
   color: #ffffff;
   border-bottom-right-radius: 4px;
-  box-shadow: 0 4px 12px rgba(255, 26, 26, 0.35);
 }
 
 .message.jarvis {
@@ -255,7 +210,6 @@ h1 {
   border: 1px solid rgba(0, 255, 102, 0.4);
   color: #e6fffa;
   border-bottom-left-radius: 4px;
-  box-shadow: 0 4px 12px rgba(0, 255, 102, 0.15);
 }
 
 .message.error {
@@ -266,26 +220,27 @@ h1 {
   font-size: 0.85rem;
 }
 
-/* Red-Green Dual Input Bar */
+/* Bottom Input Bar fitted 100% inside mobile screen */
 .input-bar {
   display: flex;
-  gap: 7px;
+  gap: 5px;
   align-items: center;
   background: rgba(14, 12, 14, 0.95);
   border-top: 1px solid rgba(255, 26, 26, 0.5);
   border-bottom: 1px solid rgba(0, 255, 102, 0.5);
-  padding: 6px 8px;
-  border-radius: 28px;
-  box-shadow: -3px 0 15px rgba(255, 0, 0, 0.2), 3px 0 15px rgba(0, 255, 102, 0.2);
+  padding: 5px 6px;
+  border-radius: 26px;
+  width: 100%;
 }
 
 input[type="text"] {
   flex: 1;
-  padding: 9px 10px;
+  min-width: 0;
+  padding: 8px 6px;
   border: none;
   background: transparent;
   color: #ffffff;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   outline: none;
 }
 
@@ -298,30 +253,22 @@ input[type="text"]::placeholder {
   color: #ffffff;
   border: none;
   border-radius: 50%;
-  width: 38px;
-  height: 38px;
-  font-size: 0.78rem;
+  width: 34px;
+  height: 34px;
+  font-size: 0.7rem;
   font-weight: 800;
   cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-shrink: 0;
-  transition: transform 0.15s ease;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
-}
-
-.circle-btn:active {
-  transform: scale(0.92);
 }
 
 .circle-btn.listening {
   background: #ff0000;
-  color: #ffffff;
-  box-shadow: 0 0 20px #ff0000;
+  box-shadow: 0 0 18px #ff0000;
 }
 
 #clearBtn {
   background: #990000;
-  color: #ffffff;
 }
