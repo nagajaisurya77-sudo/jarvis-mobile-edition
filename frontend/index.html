@@ -3,13 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>J.A.R.V.I.S Mobile OS</title>
+  <title>J.A.R.V.I.S Red-Green Dragon OS</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#00f3ff" />
+  <meta name="theme-color" content="#ff0033" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Floating Red & Green Fire Particles -->
+  <div class="fire-particle red-p"></div>
+  <div class="fire-particle green-p"></div>
+  <div class="fire-particle red-p"></div>
+  <div class="fire-particle green-p"></div>
+  <div class="fire-particle red-p"></div>
+  <div class="fire-particle green-p"></div>
+
   <div class="app-container">
     <header>
       <h1>J.A.R.V.I.S</h1>
@@ -20,24 +28,28 @@
       </div>
     </header>
 
-    <!-- In-App API Key Box (Works 100% without browser popup blocks) -->
-    <div id="keyBox" style="display:none; background:#0b2239; border:1px solid #00f3ff; border-radius:10px; padding:10px; margin-top:8px;">
-      <div style="font-size:0.8rem; color:#00f3ff; margin-bottom:6px;">Paste Google Gemini API Key:</div>
+    <!-- In-App API Key Box -->
+    <div id="keyBox" style="display:none; background:#140808; border:1px solid #00ff66; border-radius:10px; padding:10px; margin-top:8px; box-shadow:0 0 15px rgba(0,255,102,0.25);">
+      <div style="font-size:0.8rem; color:#00ff66; margin-bottom:6px;">Paste Google Gemini API Key:</div>
       <div style="display:flex; gap:6px;">
-        <input type="text" id="apiKeyInput" placeholder="AIzaSy..." style="flex:1; padding:8px; border-radius:8px; border:1px solid #00f3ff; background:#040914; color:#fff; font-size:0.85rem;" />
-        <button id="saveKeyBtn" class="top-btn" style="background:#00f3ff; color:#040914; font-weight:bold;">Save</button>
+        <input type="text" id="apiKeyInput" placeholder="AIzaSy..." style="flex:1; padding:8px; border-radius:8px; border:1px solid #ff1a1a; background:#060a08; color:#fff; font-size:0.85rem;" />
+        <button id="saveKeyBtn" class="top-btn" style="background:linear-gradient(90deg, #ff1a1a, #00e65c); color:#020402; font-weight:bold; border:none;">Save</button>
         <button id="closeKeyBtn" class="top-btn" style="border-color:#ff4d4d; color:#ff4d4d;">X</button>
       </div>
     </div>
 
+    <!-- Red & Green Dual-Glow Dragon Core -->
     <div class="reactor-section">
       <div class="arc-reactor" id="reactor">
-        <div class="core"></div>
+        <div class="dragon-ring-red"></div>
+        <div class="dragon-ring-green"></div>
+        <img class="dragon-icon" src="https://cdn-icons-png.flaticon.com/512/10041/10041499.png" alt="Dragon" />
+        <div class="core-dual"></div>
       </div>
     </div>
 
     <div id="chatWindow" class="chat-window">
-      <div class="message jarvis">All systems online, Boss. Tap 'API Key' at the top right to paste your key, then tap MIC to speak!</div>
+      <div class="message jarvis">Red & Green Dragon systems online, Boss. Tap 'API Key' at the top right or tap MIC to speak!</div>
     </div>
 
     <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden />
