@@ -1,6 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J.A.R.V.I.S Red-Green Dragon OS</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ff0033" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="fire-particle red-p"></div>
+  <div class="fire-particle green-p"></div>
+  <div class="fire-particle red-p"></div>
+  <div class="fire-particle green-p"></div>
+
+  <div class="app-container">
+    <header>
+      <h1>J.A.R.V.I.S</h1>
+      <div class="controls">
+        <span id="statusBadge" class="status-badge">ONLINE</span>
+        <button id="wakeBtn" class="top-btn">Wake: OFF</button>
+        <button id="keyBtn" class="top-btn">API Key</button>
+      </div>
+    </header>
+
+    <div id="keyBox" style="display:none; background:#140808; border:1px solid #00ff66; border-radius:10px; padding:10px; margin-top:8px;">
+      <div style="font-size:0.8rem; color:#00ff66; margin-bottom:6px;">Paste Google Gemini API Key:</div>
+      <div style="display:flex; gap:6px;">
+        <input type="text" id="apiKeyInput" placeholder="AIzaSy..." style="flex:1; padding:8px; border-radius:8px; border:1px solid #ff1a1a; background:#060a08; color:#fff; font-size:0.85rem;" />
+        <button id="saveKeyBtn" class="top-btn" style="background:linear-gradient(90deg, #ff1a1a, #00e65c); color:#020402; font-weight:bold; border:none;">Save</button>
+        <button id="closeKeyBtn" class="top-btn" style="border-color:#ff4d4d; color:#ff4d4d;">X</button>
+      </div>
+    </div>
+
+    <div class="reactor-section">
+      <div class="arc-reactor" id="reactor">
+        <div class="dragon-ring-red"></div>
+        <div class="dragon-ring-green"></div>
+        <svg class="dragon-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="dragonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff1a1a" />
+              <stop offset="50%" stop-color="#ff9900" />
+              <stop offset="100%" stop-color="#00ff66" />
+            </linearGradient>
+          </defs>
+          <path d="M46 14C42 10 34 9 28 13L22 8L24 16C18 19 14 25 14 32C14 42 22 50 32 50C38 50 43 47 46 42L52 45L48 37C51 32 51 24 47 19L53 15L46 14ZM32 42C26 42 22 37 22 31C22 26 26 22 31 22C34 22 37 24 38 27L32 29L36 33C35 38 34 42 32 42Z" fill="url(#dragonGrad)"/>
+          <circle cx="35" cy="18" r="2.5" fill="#ffffff"/>
+          <path d="M10 24L18 27L12 31L19 34L11 39" stroke="url(#dragonGrad)" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div class="core-dual"></div>
+      </div>
+    </div>
+
+    <div id="chatWindow" class="chat-window">
+      <div class="message jarvis">Red & Green Dragon systems online, Boss. Tap MIC to speak or type below!</div>
+    </div>
+
+    <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden />
+
+    <div class="input-bar">
+      <button id="camBtn" class="circle-btn" title="Camera Vision">CAM</button>
+      <button id="micBtn" class="circle-btn" title="Voice Input">MIC</button>
+      <input type="text" id="userInput" placeholder="Speak or type..." />
+      <button id="sendBtn" class="circle-btn" title="Send">GO</button>
+      <button id="clearBtn" class="circle-btn" title="Clear">DEL</button>
+    </div>
+  </div>
+
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js');
+      navigator.serviceWorker.register('./sw.js').then(function(reg) {
+        reg.update();
+      }).catch(function(err) {
+        console.log('SW skip:', err);
+      });
     }
   </script>
   <script src="script.js"></script>
+</body>
+</html>
